@@ -36,7 +36,8 @@ class InstallTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             manifest = install_packs(_source(), tmp, PACKS)
             assert manifest["schema"] == "pack-install-manifest/v1"
-            assert manifest["total_skills"] == 21
+            expected = sum(len(p["skills"]) for p in load_registry()["packs"])
+            assert manifest["total_skills"] == expected
             assert all(Path(i["path"]).is_dir() for i in manifest["installed"])
 
     def test_old_install_way_unaffected(self):
