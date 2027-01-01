@@ -10,7 +10,7 @@
 
 ## livepowers-delivery — 交付域：端到端交付链、FDE 实施路径与可持续演进的活页面交付面
 
-version 0.1.0 ｜ spec_version 1.0.0
+version 0.2.0 ｜ spec_version 1.0.0
 
 | skill | 触发词（frontmatter description 原文） | 验收例 |
 |---|---|---|
@@ -20,7 +20,7 @@ version 0.1.0 ｜ spec_version 1.0.0
 
 ## livepowers-governance — 治理与安全域：验收门、写操作安全边界、人机接管与可审计通信
 
-version 0.1.0 ｜ spec_version 1.0.0
+version 0.2.0 ｜ spec_version 1.0.0
 
 | skill | 触发词（frontmatter description 原文） | 验收例 |
 |---|---|---|
@@ -37,17 +37,17 @@ version 0.2.0 ｜ spec_version 1.0.0
 |---|---|---|
 | **agent-harness-for-tools** | Use when CLIs / MCP tools / APIs already exist but business agents use them unreliably, when a weaker or different model must take over a workflow, or right after a model upgrade lands. 接口已有但 Agent 用不稳、或要换模型时使用。 | 按 skills/agent-harness-for-tools/SKILL.md 执行，产出满足 metadata.output：工具 harness 配置与包装说明 |
 | **crystallize-to-system1** | Use when an intent has been explored successfully several times, when the user says "do it this way from now on", or when the nightly review has selected a crystallization candidate. 把探索成功的路径固化为 System 1 能力包时使用。 | 按 skills/crystallize-to-system1/SKILL.md 执行，产出满足 metadata.output：System 1 能力包草稿 |
+| **deterministic-checks** | Use when the same agent mistake keeps recurring, when corrections and lessons are piling up as prose rules in AGENTS.md / memory / skills, or when deciding whether a rule should become a script, lint, test or gate instead of another paragraph. 同一错误反复发生、教训越积越厚、或要判断一条规则该不该变成确定性检查时使用。 | 按 skills/deterministic-checks/SKILL.md 执行，产出满足 metadata.output：纠正沉淀清单（A/B/C 分类与分母）+ 已实现的确定性检查脚本与挂载点 |
 | **digital-role-spec** | Use when a job role or recurring function is to be carried by humans plus an agent team (a "digital role"), or when someone asks which parts of a position can be automated and what it would cost. 把一个岗位的工作交给"人 + 智能体团队"时使用。 | 按 skills/digital-role-spec/SKILL.md 执行，产出满足 metadata.output：数字角色规格文档 |
 | **generalizing-skills** | Use when a skill only works in the project it was written for (hard-coded files, columns, thresholds, templates or channels), when the same kind of skill is rewritten for each new project, or when a generalized skill is first used in a new workspace or its environment may have changed. 把只能在单个项目用的 skill 改成跨项目复用、或在新 workspace 首次使用时使用。 | 按 skills/generalizing-skills/SKILL.md 执行，产出满足 metadata.output：跨项目通用化改造说明 |
 | **ontology-evolution** | Use when a task needs an object, relation, state, metric definition or rule the ontology does not have, when two definitions conflict, or when a business rule changes (new policy, new threshold, new effective date). 需要新增或修改本体定义、规则变更时使用。 | 按 skills/ontology-evolution/SKILL.md 执行，产出满足 metadata.output：本体演进条目 |
 | **ontology-grounded-spec** | Use before implementing any business feature, report, dashboard, query, transactional command or workflow, and whenever a request is ambiguous about scope, definitions or acceptance. 实现任何业务功能之前使用。 | 按 skills/ontology-grounded-spec/SKILL.md 执行，产出满足 metadata.output：本体对齐规格（含输出物章节） |
 | **system1-first** | Use when handling any business request (query, report, dashboard, business operation, routine task), before reasoning it out from scratch. 收到业务请求准备动手，或想先找注册表里的现成固化能力时使用。 | 按 skills/system1-first/SKILL.md 执行，产出满足 metadata.output：System 1 现成固化能力检索 |
 | **writing-livepowers-skills** | Use when creating a new Livepowers skill, editing an existing one, or turning a team's recurring practice into a skill. 新建或修改 Livepowers 技能时使用。 | 按 skills/writing-livepowers-skills/SKILL.md 执行，产出满足 metadata.output：skill 编写规范与骨架 |
-| **deterministic-checks** | Use when the same agent mistake keeps recurring, when corrections and lessons are piling up as prose rules in AGENTS.md / memory / skills, or when deciding whether a rule should become a script, lint, test or gate instead of another paragraph. 同一错误反复发生、教训越积越厚、或要判断一条规则该不该变成确定性检查时使用。 | 按 skills/deterministic-checks/SKILL.md 执行，产出满足 metadata.output：纠正沉淀清单（A/B/C 分类与分母）+ 已实现的确定性检查脚本与挂载点 |
 
 ## livepowers-ops — 运行域：环境扫描、循证探索、夜巡规划复盘与结果台账
 
-version 0.1.0 ｜ spec_version 1.0.0
+version 0.2.0 ｜ spec_version 1.0.0
 
 | skill | 触发词（frontmatter description 原文） | 验收例 |
 |---|---|---|
@@ -58,4 +58,4 @@ version 0.1.0 ｜ spec_version 1.0.0
 | **outcome-ledger** | Use when committing to a business outcome, choosing pilot scenarios, reporting value, comparing delivery approaches, or preparing outcome- or workflow-based pricing. 衡量业务结果、核算单位成本、论证价值时使用。 | 按 skills/outcome-ledger/SKILL.md 执行，产出满足 metadata.output：业务结果台账与价值论证 |
 | **using-livepowers** | Use when starting any conversation that touches business software, data analysis, transactional systems, ontology, agent product delivery, long-running jobs or multi-agent work, before any response or action. 开始任何企业业务软件 / 数据分析 / 交易系统 / 本体 / 智能体交付 / 长程任务 / 多智能体工作前使用。 | 按 skills/using-livepowers/SKILL.md 执行，产出满足 metadata.output：路由决策：指向最适合当前任务的能力包 |
 
-版本政策：全库 lockstep 0.1.0（规范 §6.3 允许的本地政策；包内 skill 增删或定位变更至少升 MINOR）
+版本政策：全库 lockstep 0.2.0（规范 §6.3 允许的本地政策；包内 skill 增删或定位变更至少升 MINOR）

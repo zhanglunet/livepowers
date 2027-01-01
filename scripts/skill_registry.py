@@ -19,7 +19,7 @@
   - render_md(registry)：由权威源生成人读总表 REGISTRY.md（双载体同源，禁止手改）。
 
 登记册权威源为仓库根 registry.json（§4.1 可发现位置）；测试机判「重新生成 ==
-落盘文件」防漂移（§7）。版本政策：全库 lockstep 0.1.0（§6.3 允许的本地政策）。
+落盘文件」防漂移（§7）。版本政策：全库 lockstep 0.2.0（§6.3 允许的本地政策；2027-01-01 新增 deterministic-checks 升 MINOR）。
 零网络；只读。
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ REGISTRY_MD_PATH = REPO_ROOT / "REGISTRY.md"
 SPEC_NAME = "skill-pack-layering-spec"
 SPEC_VERSION = "1.0.0"
 #: 包版本（全库 lockstep，§6.3 本地政策）
-PACK_VERSION = "0.1.0"
+PACK_VERSION = "0.2.0"
 #: 包名前缀（§5.1 <库前缀>-<领域词>）
 LIBRARY_PREFIX = "livepowers"
 #: 四领域 sub-pack 的一句话定位（包级 positioning；T2 one_line 是 skill 级）

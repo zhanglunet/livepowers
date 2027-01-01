@@ -25,7 +25,7 @@ class RegistryTests(unittest.TestCase):
     def test_all_real_skills_registered(self):
         registry = build_registry(REPO / "skills")
         self.assertTrue(registry["ok"], registry["errors"])
-        self.assertEqual(len(registry["skills"]), 21)
+        self.assertEqual(len(registry["skills"]), 22)  # 2027-01-01 新增 deterministic-checks
 
     def test_four_subpacks_covered(self):
         registry = build_registry(REPO / "skills")

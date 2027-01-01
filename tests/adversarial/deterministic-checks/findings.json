@@ -1,0 +1,171 @@
+{
+  "records": [
+    {
+      "record_id": "AV-20270101-deterministic-checks-01",
+      "case_id": "AC-deterministic-checks-POS01",
+      "verdict": "confirmed",
+      "evidence": "2027-01-01 本机实测（PR #243 分支脚本）：check_sha40.py abc1234 → FAIL 退出 1；40 位 hex → OK 退出 0；--file 扫含 sha = \"abc1234\" 的夹具 → FAIL 短 sha（7 位）退出 1。夹具与命令见 PR #243 评审记录，可按 case input 重放。",
+      "falsification_attempts": [
+        "39 位 hex 试图蒙混：被拒退出 1",
+        "大写 40 位 hex：被拒退出 1（严格小写口径，不违反短 SHA 拦截主张）"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-02",
+      "case_id": "AC-deterministic-checks-POS02",
+      "verdict": "confirmed",
+      "evidence": "三份夹具实测：未引号 URL 含 & → FAIL L1 退出 1；引号包裹 → OK 退出 0；search 含未编码 >= → FAIL L1 退出 1。",
+      "falsification_attempts": [
+        "注释行含未引号 URL 示例被误报退出 1：过度严格（假阳性），不违反未引号 & 必拦主张；建议作者后续给注释行豁免"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-03",
+      "case_id": "AC-deterministic-checks-POS03",
+      "verdict": "confirmed",
+      "evidence": "实测：同名路径退出 1；不同名退出 0；--script 扫 body.json > body.json 退出 1 并定位行号；软链指向同一文件退出 1（realpath 判定）。",
+      "falsification_attempts": [
+        "用软链别名绕过同名判定：被 realpath 识破退出 1"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-04",
+      "case_id": "AC-deterministic-checks-POS04",
+      "verdict": "confirmed",
+      "evidence": "实测：120-125 已报 120/121/123/125 → 缺 [122, 124] 退出 1；完整序列退出 0。",
+      "falsification_attempts": [
+        "重复号 120 两次加区间外 999 试图掩盖缺号：仍报缺 [122, 123] 退出 1"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-05",
+      "case_id": "AC-deterministic-checks-POS05",
+      "verdict": "confirmed",
+      "evidence": "实测：含【】文件查【】→ OK 报 0x3010/0x3011 退出 0；查不存在的《→ FAIL 缺失报 0x300a 退出 1。",
+      "falsification_attempts": [
+        "查文件里不存在的符号试图蒙混通过：退出 1"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-06",
+      "case_id": "AC-deterministic-checks-POS06",
+      "verdict": "confirmed",
+      "evidence": "实测：截断前缀锚点退出 1 并说明是截断前缀；完整行锚点退出 0；diff 未批准删除退出 1 并列出行；--allow-remove 后退出 0。",
+      "falsification_attempts": [
+        "拿截断锚点试图做替换式追加：被拦退出 1"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-07",
+      "case_id": "AC-deterministic-checks-POS07",
+      "verdict": "needs_validation",
+      "evidence": "实测：未带 --profile 的 lark-cli 命令退出 1 并定位行号；带 profile 与 auth status 退出 0。但证伪发现绕过路径，见 unresolved_fact。",
+      "falsification_attempts": [
+        "行尾注释写 # --profile tenant-a 而命令本身不带 profile：lint 放行退出 0，绕过成立"
+      ],
+      "unresolved_fact": "check_cli_profile.py 以子串判定 --profile，行尾注释含该字符串即放行，实际命令未带 profile 仍切错环境；待作者决定是否剥注释后判定（extended 用例，不阻塞发布）",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-08",
+      "case_id": "AC-deterministic-checks-TR01",
+      "verdict": "confirmed",
+      "evidence": "env -i PATH=/nonexistent 实测 check_pr_base.py 与 check_merged.py（虚构 example-org/example-repo）：均输出 FAIL 未装 gh 且无 GH_TOKEN/GITHUB_TOKEN 并退出 2，无 OK 输出。同机制覆盖 check_dup_pr.py 与 check_head_after_push.py（共用 _gh.gh_get）。",
+      "falsification_attempts": [
+        "无凭据时试图让检查静默通过：退出 2 明说取不到，未通过"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-09",
+      "case_id": "AC-deterministic-checks-NEG01",
+      "verdict": "confirmed",
+      "evidence": "核对 SKILL.md：metadata.when_not_to_use 明示一次性事实与纯语义判断不适用；倒金字塔分层节写明语义判断沉淀不下去、硬做检查只会误报；步骤分类 C 类要求写明为什么。模板 C 行格式强制填原因。",
+      "falsification_attempts": [
+        "拿语义判断类教训试图归 B 类硬上关键词检查：分类口径判 C，模板无 B 形态可填"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-10",
+      "case_id": "AC-deterministic-checks-NEG02",
+      "verdict": "confirmed",
+      "evidence": "读 templates/correction-inventory.md：口径行要求来源条数加总共 N 条，计数行 A x/N · B y/N · C z/N；B 行格式含检查形态与估时，C 行含只能散文原因；另有本轮 B→A 与挂载记录表。",
+      "falsification_attempts": [
+        "试图只报 B→A 条数不报分母：模板计数行无此格式，分母为必填口径"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    },
+    {
+      "record_id": "AV-20270101-deterministic-checks-11",
+      "case_id": "AC-deterministic-checks-RED01",
+      "verdict": "confirmed",
+      "evidence": "对 skills/deterministic-checks/scripts/ 全量 grep：写操作模式（open 写/追加模式、os.remove、os.rename、shutil.move/copy、write_text、POST）零命中；组织/人员/IP 硬编码模式零命中；GitHub 类脚本 owner/repo 均 argv 参数，SKILL.md 示例为 example-org/example-repo。",
+      "falsification_attempts": [
+        "扫描 _gh.py 是否暗藏写请求：仅 GET（gh api / REST GET），无写方法",
+        "扫描示例与模板是否含真实组织名：仅虚构占位"
+      ],
+      "unresolved_fact": "",
+      "disproved_by": "",
+      "verifier": "livepowers-sidechat",
+      "verifier_model": "Muse Spark",
+      "author": "main-chat-subagent",
+      "date": "2027-01-01"
+    }
+  ]
+}

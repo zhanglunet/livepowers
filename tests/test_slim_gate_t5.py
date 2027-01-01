@@ -169,7 +169,9 @@ class TestRepoRecordArchive(unittest.TestCase):
                               capture_output=True, text=True, cwd=str(REPO))
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("PASS", proc.stdout)
-        self.assertIn("决策记录：1 条", proc.stdout)             # 样例记录计入但不违规
+        records = [p for p in (REPO / "docs" / "slim-gate" / "records").glob("*.md")
+                   if p.name != "README.md"]
+        self.assertIn(f"决策记录：{len(records)} 条", proc.stdout)  # 样例记录计入但不违规
 
     def test_docs_link_archive(self):
         self.assertTrue(DEMO_DOC.is_file(), "缺案例留档文档 demo-2026-10-23.md")

@@ -262,13 +262,17 @@ class TestCli(unittest.TestCase):
 
 
 class TestRealRepo(unittest.TestCase):
-    """真实仓库全绿冒烟：存量 21 个全在基线内，published 全过门。"""
+    """真实仓库全绿冒烟：基线存量无漂移，基线外新技能 published 须过对抗门。"""
 
     def test_real_repo_green(self):
         self.assertTrue(ag.load_baseline(REPO), "缺基线清单")
         names = sg.skills_root(REPO)
-        self.assertEqual(set(names) - ag.load_baseline(REPO), set(),
-                         "有存量 skill 未登记进基线，CI 将按基线外强制")
+        # 基线外 skill 允许存在（新技能走正门），但 published 必须过对抗门，
+        # 由下方 ag.check violations == [] 强制；此处只断言基线本身无漂移
+        # （基线名单仍全部在根目录）。原断言 names ⊆ 基线会让任何正经
+        # 过门的新技能都过不了本测试，与门禁本意相反（2027-01-01 修）。
+        self.assertTrue(ag.load_baseline(REPO) <= set(names),
+                        "基线清单含已不存在的 skill，基线漂移")
         pub = sg.published_map(REPO, names)
         self.assertTrue(all(v == [] for v in pub.values()),
                          "存量应全部三处登记：%s" % pub)

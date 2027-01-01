@@ -553,6 +553,7 @@
     }
   ],
   "ungrouped": [
+    "deterministic-checks",
     "crystallize-to-system1",
     "agent-harness-for-tools",
     "generalizing-skills",
