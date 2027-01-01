@@ -3,12 +3,12 @@
   "alignment": "skill-pack-layering-spec@1.0.0",
   "alignment_note": "技能包分层规范：skill-pack-layering-spec@1.0.0（docs/plans/2026-10-26-skill-pack-layering-spec.md，评审通过后定版）。本登记册为包归属与检索的单一事实源（规范 §7）；人读 REGISTRY.md 由本文件生成。",
   "borrowed_form": "「分层 + 总登记册」组织形态借鉴 AgriciDaniel/claude-seo（MIT License，Copyright (c) Daniel Agrici，https://github.com/AgriciDaniel/claude-seo）：只复用形态，未复用其代码与文本。",
-  "version_policy": "全库 lockstep 0.1.0（规范 §6.3 允许的本地政策；包内 skill 增删或定位变更至少升 MINOR）",
+  "version_policy": "全库 lockstep 0.2.0（规范 §6.3 允许的本地政策；包内 skill 增删或定位变更至少升 MINOR）",
   "packs": [
     {
       "name": "livepowers-delivery",
       "positioning": "交付域：端到端交付链、FDE 实施路径与可持续演进的活页面交付面",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "spec_version": "1.0.0",
       "skills": [
         {
@@ -46,7 +46,7 @@
     {
       "name": "livepowers-governance",
       "positioning": "治理与安全域：验收门、写操作安全边界、人机接管与可审计通信",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "spec_version": "1.0.0",
       "skills": [
         {
@@ -94,7 +94,7 @@
     {
       "name": "livepowers-methodology",
       "positioning": "方法论域：技能写作规范、结晶泛化与本体锚定的规格与演化",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "spec_version": "1.0.0",
       "skills": [
         {
@@ -115,6 +115,16 @@
           "x-one_line": "结晶到系统一：把重复劳动沉淀为直觉",
           "examples": [
             "按 skills/crystallize-to-system1/SKILL.md 执行，产出满足 metadata.output：System 1 能力包草稿"
+          ]
+        },
+        {
+          "name": "deterministic-checks",
+          "triggers": "Use when the same agent mistake keeps recurring, when corrections and lessons are piling up as prose rules in AGENTS.md / memory / skills, or when deciding whether a rule should become a script, lint, test or gate instead of another paragraph. 同一错误反复发生、教训越积越厚、或要判断一条规则该不该变成确定性检查时使用。",
+          "x-path": "skills/deterministic-checks",
+          "x-subpack": "methodology",
+          "x-one_line": "确定性检查：纠正沉淀为检查而非散文",
+          "examples": [
+            "按 skills/deterministic-checks/SKILL.md 执行，产出满足 metadata.output：纠正沉淀清单（A/B/C 分类与分母）+ 已实现的确定性检查脚本与挂载点"
           ]
         },
         {
@@ -182,7 +192,7 @@
     {
       "name": "livepowers-ops",
       "positioning": "运行域：环境扫描、循证探索、夜巡规划复盘与结果台账",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "spec_version": "1.0.0",
       "skills": [
         {

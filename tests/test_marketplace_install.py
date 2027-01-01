@@ -10,7 +10,7 @@
    `templates/<文件>` 引用，在插件目录内真实存在（装完不会 404）；
 3. 有 hooks/ 的插件：hooks.json 合法，引用的 .sh 存在且可执行；
 4. 有 commands/ 的插件：每个 .md 有 frontmatter 且 description 非空；
-5. 5 个插件的 skill 集合恰好覆盖根 skills/ 的 21 个（不多、不少、不重复）；
+5. 5 个插件的 skill 集合恰好覆盖根 skills/ 的 22 个（不多、不少、不重复）；
 6. 插件 scripts/*.py 对仓库内兄弟模块的 import（如 lp.py → lp_output）在插件
    scripts/ 内能找到，装完运行不会 ModuleNotFoundError；
 7. 仓库文档与安装器里的 `/plugin install <名>@livepowers-marketplace` 只指向
@@ -33,7 +33,7 @@ REPO = Path(__file__).resolve().parents[1]
 MARKETPLACE = REPO / ".claude-plugin" / "marketplace.json"
 PLUGINS_DIR = REPO / "plugins"
 ROOT_SKILLS = REPO / "skills"
-EXPECTED_SKILL_COUNT = 21  # 2026-10-20 盘点数（新增 delivery-chain）；增减 skill 时同步改
+EXPECTED_SKILL_COUNT = 22  # 2027-01-01 盘点数（新增 deterministic-checks）；增减 skill 时同步改
 
 PLUGIN_ROOT_REF = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([A-Za-z0-9_./-]+)")
 TEMPLATE_REF = re.compile(r"templates/([A-Za-z0-9_.-]+)")

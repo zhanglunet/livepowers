@@ -1,7 +1,7 @@
 {
   "name": "livepowers-tooling",
   "version": "1.6.0",
-  "description": "工具：agent harness 与 skill 编写指南。Tooling: agent harness for tools and the guide to writing livepowers skills.",
+  "description": "工具：agent harness、skill 编写指南与确定性检查（纠正沉淀）。Tooling: agent harness for tools, the guide to writing livepowers skills, and deterministic checks that turn corrections into gates.",
   "icon": "assets/icon.svg",
   "author": {
     "name": "Livepowers contributors"
@@ -13,6 +13,7 @@
     "harness",
     "skill-authoring",
     "tooling",
-    "live-product"
+    "live-product",
+    "deterministic-checks"
   ]
 }

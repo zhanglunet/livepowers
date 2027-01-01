@@ -38,8 +38,8 @@ ROOT_SKILLS = REPO / "skills"
 
 ENTRY_SKILL = "using-livepowers"
 EXCLUDED_SKILLS = {ENTRY_SKILL, "writing-livepowers-skills"}  # T1 §2.1 口径
-UNGROUPED = ["crystallize-to-system1", "agent-harness-for-tools",
-             "generalizing-skills", "living-surface"]
+UNGROUPED = ["deterministic-checks", "crystallize-to-system1",
+             "agent-harness-for-tools", "generalizing-skills", "living-surface"]
 STATUSES = ("planned", "draft", "published")
 INCLUSIONS = ("required", "optional")
 ACCEPTANCE_STATES = ("pending", "confirmed", "exempt", "blocked")

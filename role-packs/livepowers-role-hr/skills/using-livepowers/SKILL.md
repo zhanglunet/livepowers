@@ -58,6 +58,7 @@ Livepowers 让智能体按「活产品（Live Product）」范式工作：
 | 要把一个岗位的工作交给"人 + 智能体团队"共同承担 | `digital-role-spec` |
 | 某个 skill 只能在写它的项目里用、同类 skill 每个项目重写一份；或泛化后的 skill 在新 workspace 首次使用 | `generalizing-skills` |
 | 新建或修改 Livepowers 技能本身 | `writing-livepowers-skills` |
+| 同一错误反复发生、教训积成散文、规则该变检查 | `deterministic-checks` |
 
 ## 工具
 

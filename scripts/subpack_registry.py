@@ -3,7 +3,7 @@
 """PRD-227/T2（trend #1136）：19+ skills 分包落地——按领域拆 sub-pack + 每包一句话定位。
 
 按 T1 设计（口径以 PRD-199/227 分层登记册为准）实现：
-  SKILL_SUBPACKS：20 个 skill → 四领域 sub-pack（delivery 交付 / governance 治理与
+  SKILL_SUBPACKS：22 个 skill → 四领域 sub-pack（delivery 交付 / governance 治理与
     安全 / methodology 方法论 / ops 运行与巡检），每包一句话定位；
   build_registry(skills_root)：扫 skills/ 目录 → 总登记册（机读 JSON：每 skill 的
     sub-pack / one_line / skill 数对账）；分包定位缺失即报错（验收「每包定位齐全」）。
@@ -31,6 +31,7 @@ SKILL_SUBPACKS = {
     "system1-first": ("methodology", "系统一优先：快慢两档的执行取舍"),
     "writing-livepowers-skills": ("methodology", "技能写作：本仓 skill 的写作规范"),
     "digital-role-spec": ("methodology", "数字角色规格：数字同事的角色定义"),
+    "deterministic-checks": ("methodology", "确定性检查：纠正沉淀为检查而非散文"),
     "env-scan-ontology": ("ops", "环境扫描：运行环境的本体化盘点"),
     "explore-with-evidence": ("ops", "循证探索：探索结论必须带证据"),
     "night-loop-planning": ("ops", "夜巡规划：夜间自动循环的计划纪律"),

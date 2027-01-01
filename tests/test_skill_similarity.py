@@ -2,7 +2,7 @@
 
 用临时目录构造已知相似 / 不相似的 skill 对，验证：得分与阈值、四字段取最大、
 英文/中文分开比对、触发词重叠、排序可复现、CLI（--top/--format/--out、退出码恒 0）。
-对真实仓库只做只读冒烟（21 个 skill、输出格式），不绑定具体相似对（防内容漂移）。
+对真实仓库只做只读冒烟（22 个 skill、输出格式），不绑定具体相似对（防内容漂移）。
 """
 import importlib.util
 import json
@@ -177,15 +177,15 @@ class TestSimilarityCLI(unittest.TestCase):
             self.assertIn("已写入", out)
 
     def test_real_repo_smoke(self):
-        # 只读冒烟：21 个 skill、行格式、可复现；不绑定具体相似对（防内容漂移）。
+        # 只读冒烟：22 个 skill、行格式、可复现；不绑定具体相似对（防内容漂移）。
         code1, out1 = self.run_cli("--top", "0")
         code2, out2 = self.run_cli("--top", "0")
         self.assertEqual(code1, 0)
         self.assertEqual(out1, out2)
         m = re.search(r"skills：(\d+) 个；两两 (\d+) 对", out1)
         self.assertIsNotNone(m, out1[:200])
-        self.assertEqual(int(m.group(1)), 21)
-        self.assertEqual(int(m.group(2)), 21 * 20 // 2)
+        self.assertEqual(int(m.group(1)), 22)
+        self.assertEqual(int(m.group(2)), 22 * 21 // 2)
         for line in out1.splitlines():
             if line.startswith(("○", "★★")):
                 self.assertRegex(
