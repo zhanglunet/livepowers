@@ -13,7 +13,7 @@
 | livepowers-ontology | Ontology tooling for agents: scan environments into structured ontologies, evolve them via deltas, and define digital roles and living surfaces for business operations. | development |
 | livepowers-delivery | Delivery and safety guardrails for agents: independent acceptance gates, field-delivery workflow, outcome ledger, action-safety rules, auditable agent communications, and takeover handling. | deployment |
 | livepowers-night | Night loops for agents: plan overnight work, crystallize results in a morning review, and track pending items — built for unattended compute windows. | automation |
-| livepowers-tooling | Tooling for building on livepowers: the agent harness for wrapping tools as capabilities, plus the guide to writing livepowers skills. | development |
+| livepowers-tooling | Tooling for building on livepowers: the agent harness for wrapping tools as capabilities, the guide to writing livepowers skills, and deterministic checks that turn agent corrections into read-only gate scripts instead of prose rules. | development |
 
 分类依据 `anthropics/claude-plugins-official` 的 category 体系（development / productivity / deployment / automation 等），与 `marketplace.json` 中已填的 `category` 字段一致。
 
@@ -29,7 +29,7 @@
   - https://github.com/zhanglunet/livepowers/tree/main/plugins/livepowers-night
   - https://github.com/zhanglunet/livepowers/tree/main/plugins/livepowers-tooling
 - **许可证声明**：MIT。仓库根 `LICENSE` + 每个插件目录内附带 `LICENSE` 拷贝；`marketplace.json` 与各 `plugin.json` 均声明 `license: MIT`。
-- **版本口径**：5 个插件版本号跟随仓库主版本（当前 1.5.0）。
+- **版本口径**：5 个插件版本号跟随仓库主版本（当前 1.6.0；2027-01-01 新增 deterministic-checks 技能后复核，技能总数 22）。
 - **安装方式**（供审核者验证）：
   ```text
   /plugin marketplace add zhanglunet/livepowers
