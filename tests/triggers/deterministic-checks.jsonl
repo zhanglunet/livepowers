@@ -1,0 +1,5 @@
+{"prompt": "同一个错误 Agent 反复犯，教训写了一堆还是犯，怎么沉淀成确定性检查", "expect": ["deterministic-checks"], "reject": ["writing-livepowers-skills"]}
+{"prompt": "盘点 AGENTS.md 里的规则，哪些能变成脚本检查、哪些只能留散文", "expect": ["deterministic-checks"], "reject": ["crystallize-to-system1"]}
+{"prompt": "Turn recurring agent corrections into deterministic checks instead of more prose rules", "expect": ["deterministic-checks"], "reject": ["using-livepowers"]}
+{"prompt": "执行转账扣款操作", "expect": ["oltp-action-safety"], "reject": ["deterministic-checks"]}
+{"prompt": "新建一个 Livepowers 技能，先看 Agent 在什么压力下失败", "expect": ["writing-livepowers-skills"], "reject": ["deterministic-checks"]}

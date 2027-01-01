@@ -1,6 +1,6 @@
 # livepowers 技能包分层总登记册（REGISTRY）
 
-> PRD-227/T3（trend #1137）落地。机读权威源：[`registry.json`](registry.json)（4 包 / 21 技能）；本文件由其生成——生成命令 `python3 scripts/skill_registry.py --render > REGISTRY.md`，**禁止手改本文件**，两载体不一致即漂移（规范 §7，测试机判）。
+> PRD-227/T3（trend #1137）落地。机读权威源：[`registry.json`](registry.json)（4 包 / 22 技能）；本文件由其生成——生成命令 `python3 scripts/skill_registry.py --render > REGISTRY.md`，**禁止手改本文件**，两载体不一致即漂移（规范 §7，测试机判）。
 >
 > 技能包分层规范：skill-pack-layering-spec@1.0.0（docs/plans/2026-10-26-skill-pack-layering-spec.md，评审通过后定版）。本登记册为包归属与检索的单一事实源（规范 §7）；人读 REGISTRY.md 由本文件生成。
 >
@@ -31,7 +31,7 @@ version 0.1.0 ｜ spec_version 1.0.0
 
 ## livepowers-methodology — 方法论域：技能写作规范、结晶泛化与本体锚定的规格与演化
 
-version 0.1.0 ｜ spec_version 1.0.0
+version 0.2.0 ｜ spec_version 1.0.0
 
 | skill | 触发词（frontmatter description 原文） | 验收例 |
 |---|---|---|
@@ -43,6 +43,7 @@ version 0.1.0 ｜ spec_version 1.0.0
 | **ontology-grounded-spec** | Use before implementing any business feature, report, dashboard, query, transactional command or workflow, and whenever a request is ambiguous about scope, definitions or acceptance. 实现任何业务功能之前使用。 | 按 skills/ontology-grounded-spec/SKILL.md 执行，产出满足 metadata.output：本体对齐规格（含输出物章节） |
 | **system1-first** | Use when handling any business request (query, report, dashboard, business operation, routine task), before reasoning it out from scratch. 收到业务请求准备动手，或想先找注册表里的现成固化能力时使用。 | 按 skills/system1-first/SKILL.md 执行，产出满足 metadata.output：System 1 现成固化能力检索 |
 | **writing-livepowers-skills** | Use when creating a new Livepowers skill, editing an existing one, or turning a team's recurring practice into a skill. 新建或修改 Livepowers 技能时使用。 | 按 skills/writing-livepowers-skills/SKILL.md 执行，产出满足 metadata.output：skill 编写规范与骨架 |
+| **deterministic-checks** | Use when the same agent mistake keeps recurring, when corrections and lessons are piling up as prose rules in AGENTS.md / memory / skills, or when deciding whether a rule should become a script, lint, test or gate instead of another paragraph. 同一错误反复发生、教训越积越厚、或要判断一条规则该不该变成确定性检查时使用。 | 按 skills/deterministic-checks/SKILL.md 执行，产出满足 metadata.output：纠正沉淀清单（A/B/C 分类与分母）+ 已实现的确定性检查脚本与挂载点 |
 
 ## livepowers-ops — 运行域：环境扫描、循证探索、夜巡规划复盘与结果台账
 

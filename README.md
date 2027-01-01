@@ -57,7 +57,7 @@
 
 ## 技能
 
-技能包按「库 → 包 → 技能」三层组织（PRD-227，规范对齐 [skill-pack-layering-spec@1.0.0](docs/plans/2026-10-26-skill-pack-layering-spec.md)）：总登记册见 [`registry.json`](registry.json)（机读权威源，4 包 / 21 技能）与 [`REGISTRY.md`](REGISTRY.md)（人读总表，由权威源生成）；检索：`python3 scripts/skill_registry.py <触发词…>`（如 `交付`、`验收`、`本体`）。
+技能包按「库 → 包 → 技能」三层组织（PRD-227，规范对齐 [skill-pack-layering-spec@1.0.0](docs/plans/2026-10-26-skill-pack-layering-spec.md)）：总登记册见 [`registry.json`](registry.json)（机读权威源，4 包 / 22 技能）与 [`REGISTRY.md`](REGISTRY.md)（人读总表，由权威源生成）；检索：`python3 scripts/skill_registry.py <触发词…>`（如 `交付`、`验收`、`本体`）。
 
 | 分组 | 技能 | 作用 |
 | 分组 | 技能 | 作用 |
@@ -83,6 +83,7 @@
 | 价值 | `digital-role-spec` | 数字岗位规格：任务归属（auto / agent / handoff / human）、人在回路、岗位经济账 |
 | 泛化 · NEW | `generalizing-skills` | 把项目专属 skill 拆成本体契约 + 方法 + 环境绑定；规则模式进本体、取值进绑定；首次初始化写绑定与环境指纹，复用前比对漂移；第二个 workspace 跑通才算泛化成立 |
 | 元 | `writing-livepowers-skills` | 先看 Agent 失败再写技能；描述只写触发条件；结构测试 |
+| 元 · NEW | `deterministic-checks` | 纠正沉淀为确定性检查：倒金字塔分层、A/B/C 盘点、11 个只读检查脚本与挂载点 |
 
 ## 脚本（纯 Python 3.9+ 标准库，零依赖）
 

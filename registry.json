@@ -94,7 +94,7 @@
     {
       "name": "livepowers-methodology",
       "positioning": "方法论域：技能写作规范、结晶泛化与本体锚定的规格与演化",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "spec_version": "1.0.0",
       "skills": [
         {
@@ -175,6 +175,16 @@
           "x-one_line": "技能写作：本仓 skill 的写作规范",
           "examples": [
             "按 skills/writing-livepowers-skills/SKILL.md 执行，产出满足 metadata.output：skill 编写规范与骨架"
+          ]
+        },
+        {
+          "name": "deterministic-checks",
+          "triggers": "Use when the same agent mistake keeps recurring, when corrections and lessons are piling up as prose rules in AGENTS.md / memory / skills, or when deciding whether a rule should become a script, lint, test or gate instead of another paragraph. 同一错误反复发生、教训越积越厚、或要判断一条规则该不该变成确定性检查时使用。",
+          "x-path": "skills/deterministic-checks",
+          "x-subpack": "methodology",
+          "x-one_line": "确定性检查：纠正沉淀为检查而非散文",
+          "examples": [
+            "按 skills/deterministic-checks/SKILL.md 执行，产出满足 metadata.output：纠正沉淀清单（A/B/C 分类与分母）+ 已实现的确定性检查脚本与挂载点"
           ]
         }
       ]
